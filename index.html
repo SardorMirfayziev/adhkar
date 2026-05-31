@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Adhkar After Salah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1a18;
+    --bg-2: #122421;
+    --card: #16302b;
+    --card-edge: #21433c;
+    --ink: #ece3cf;
+    --ink-soft: #b9c4ba;
+    --ink-faint: #7e9085;
+    --gold: #c9a24a;
+    --gold-soft: #d8bd7a;
+    --emerald: #4f9d83;
+    --shadow: rgba(0,0,0,0.45);
+    --glow: rgba(201,162,74,0.10);
+  }
+  body.light {
+    --bg: #f4efe2;
+    --bg-2: #efe7d4;
+    --card: #fbf7ec;
+    --card-edge: #e4d9bf;
+    --ink: #2a2419;
+    --ink-soft: #5a5343;
+    --ink-faint: #948a72;
+    --gold: #9c7a26;
+    --gold-soft: #b08f3c;
+    --emerald: #2f6f59;
+    --shadow: rgba(120,100,60,0.14);
+    --glow: rgba(156,122,38,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background:
+      radial-gradient(120% 80% at 50% -10%, var(--glow), transparent 60%),
+      linear-gradient(180deg, var(--bg-2), var(--bg) 30%);
+    color: var(--ink);
+    font-family: 'Spectral', Georgia, serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: env(safe-area-inset-top) 0 4rem;
+    transition: background .5s ease, color .5s ease;
+    overflow-x: hidden;
+  }
+
+  .wrap { max-width: 560px; margin: 0 auto; padding: 0 1.15rem; }
+
+  /* ---------- Header ---------- */
+  header {
+    text-align: center;
+    padding: 3.2rem 0 1.4rem;
+    position: relative;
+  }
+  .ornament {
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: .4em;
+    opacity: .8;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: 2.55rem;
+    line-height: 1.05;
+    letter-spacing: .01em;
+  }
+  header .sub {
+    font-style: italic;
+    color: var(--ink-faint);
+    font-size: 1.02rem;
+    margin-top: .55rem;
+    font-weight: 300;
+  }
+  .rule {
+    width: 64px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto .2rem;
+  }
+
+  .toggle {
+    position: fixed; top: calc(env(safe-area-inset-top) + .8rem); right: .9rem;
+    z-index: 20;
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    color: var(--ink-soft);
+    width: 40px; height: 40px; border-radius: 50%;
+    font-size: 1.05rem; cursor: pointer;
+    display: grid; place-items: center;
+    box-shadow: 0 4px 14px var(--shadow);
+    transition: transform .3s ease, background .4s ease;
+  }
+  .toggle:active { transform: scale(.9); }
+
+  /* ---------- Intro ---------- */
+  .intro {
+    background: linear-gradient(160deg, var(--card), transparent);
+    border-left: 2px solid var(--gold);
+    padding: 1.1rem 1.25rem;
+    border-radius: 6px;
+    margin: 1.2rem 0 2.2rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: linear-gradient(170deg, var(--card), var(--bg-2));
+    border: 1px solid var(--card-edge);
+    border-radius: 16px;
+    padding: 1.5rem 1.35rem 1.6rem;
+    margin-bottom: 1.35rem;
+    box-shadow: 0 10px 30px -18px var(--shadow);
+    position: relative;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise .7s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  .meta { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+  .num {
+    flex: none;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid var(--gold);
+    color: var(--gold-soft);
+    display: grid; place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-weight: 600;
+  }
+  .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.28rem; font-weight: 600;
+    color: var(--ink); line-height: 1.2;
+  }
+  .rep {
+    margin-left: auto; flex: none;
+    font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold-soft);
+    border: 1px solid var(--card-edge);
+    padding: .25rem .55rem; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .arabic {
+    font-family: 'Amiri', serif;
+    direction: rtl; text-align: right;
+    font-size: 1.95rem;
+    line-height: 2.1;
+    color: var(--ink);
+    margin: .2rem 0 1rem;
+  }
+  .arabic.verse { font-size: 1.7rem; line-height: 2.25; }
+
+  .translit {
+    font-style: italic;
+    color: var(--emerald);
+    font-size: 1.02rem;
+    margin-bottom: .6rem;
+  }
+  .meaning {
+    color: var(--ink-soft);
+    font-size: 1.0rem;
+    font-weight: 300;
+  }
+  .source {
+    margin-top: .85rem;
+    font-size: .8rem;
+    color: var(--ink-faint);
+    letter-spacing: .02em;
+  }
+  .source::before { content: "— "; }
+
+  /* ---------- Section divider ---------- */
+  .section-head {
+    text-align: center;
+    margin: 2.6rem 0 1.4rem;
+  }
+  .section-head .k {
+    font-size: .74rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .section-head h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600; font-size: 1.7rem;
+    margin-top: .25rem;
+  }
+
+  /* ---------- Tasbih counters ---------- */
+  .tasbih { display: grid; gap: .9rem; }
+  .bead {
+    background: linear-gradient(170deg, var(--card), var(--bg-2));
+    border: 1px solid var(--card-edge);
+    border-radius: 16px;
+    padding: 1.3rem 1.2rem;
+    cursor: pointer;
+    user-select: none;
+    display: flex; align-items: center; gap: 1rem;
+    transition: border-color .3s ease, transform .12s ease;
+  }
+  .bead:active { transform: scale(.985); }
+  .bead.done { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .ring {
+    flex: none; position: relative;
+    width: 58px; height: 58px;
+  }
+  .ring svg { transform: rotate(-90deg); display: block; }
+  .ring .count {
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 600; color: var(--gold-soft);
+  }
+  .bead .ar {
+    font-family: 'Amiri', serif; direction: rtl;
+    font-size: 1.7rem; color: var(--ink); margin-left: auto; text-align: right;
+  }
+  .bead .tr { font-style: italic; color: var(--ink-faint); font-size: .82rem; display:block; margin-top:.15rem; }
+  .reset {
+    display: block; margin: .4rem auto 0;
+    background: none; border: none; color: var(--ink-faint);
+    font-family: 'Spectral', serif; font-style: italic; font-size: .88rem;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  /* ---------- Personal duas ---------- */
+  .personal .card { border-left: 2px solid var(--emerald); }
+
+  .closing {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-style: italic;
+    color: var(--ink-soft);
+    margin: 2.4rem 0 .6rem; line-height: 1.5;
+  }
+  .footnote {
+    text-align: center; font-size: .82rem; color: var(--ink-faint);
+    font-style: italic; margin-top: 1.6rem; padding: 0 1rem; line-height: 1.6;
+  }
+  .star { color: var(--gold); font-size: 1.1rem; }
+</style>
+</head>
+<body>
+<button class="toggle" id="toggle" aria-label="Toggle theme">☾</button>
+
+<div class="wrap">
+  <header>
+    <div class="ornament">۞ ❉ ۞</div>
+    <h1>Adhkar After Salah</h1>
+    <div class="sub">The remembrance of the Prophet ﷺ, after every prayer</div>
+    <div class="rule"></div>
+  </header>
+
+  <p class="intro">“Ya Allah — I am asking even though I cannot feel hope, because You told me to. This is for You, not for my feelings.” Run it cold. Keep the line open.</p>
+
+  <!-- 1 -->
+  <div class="card" style="animation-delay:.05s">
+    <div class="meta"><span class="num">1</span><span class="label">Istighfar</span><span class="rep">×3</span></div>
+    <div class="arabic">أَسْتَغْفِرُ اللَّهَ</div>
+    <div class="translit">Astaghfirullah (×3)</div>
+    <div class="meaning">I seek the forgiveness of Allah.</div>
+    <div class="arabic" style="margin-top:1.1rem">اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</div>
+    <div class="translit">Allahumma anta-s-salam, wa minka-s-salam, tabarakta ya dhal-jalali wal-ikram.</div>
+    <div class="meaning">O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of Majesty and Honor.</div>
+    <div class="source">Sahih Muslim</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card" style="animation-delay:.12s">
+    <div class="meta"><span class="num">2</span><span class="label">Declaration of Tawhid</span><span class="rep">×1</span></div>
+    <div class="arabic">لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ</div>
+    <div class="translit">La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ʿala kulli shayʾin qadir. Allahumma la maniʿa lima aʿtayt, wa la muʿtiya lima manaʿt, wa la yanfaʿu dhal-jaddi minkal-jadd.</div>
+    <div class="meaning">There is no god but Allah alone, with no partner. His is the dominion and the praise, and He is able to do all things. O Allah, none can withhold what You give, and none can give what You withhold, and no fortune avails its owner against You.</div>
+    <div class="source">Bukhari &amp; Muslim</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card" style="animation-delay:.19s">
+    <div class="meta"><span class="num">3</span><span class="label">Ayat al-Kursi</span><span class="rep">×1</span></div>
+    <div class="arabic verse">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+    <div class="meaning">The Throne Verse (Quran 2:255). The Prophet ﷺ said whoever recites it after every obligatory prayer, nothing keeps him from Paradise except death.</div>
+    <div class="source">An-Nasa'i</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card" style="animation-delay:.26s">
+    <div class="meta"><span class="num">4</span><span class="label">The Three Protective Surahs</span><span class="rep">×1 · ×3 after Fajr &amp; Maghrib</span></div>
+    <div class="arabic">قُلْ هُوَ اللَّهُ أَحَدٌ ۙ اللَّهُ الصَّمَدُ ۙ لَمْ يَلِدْ وَلَمْ يُولَدْ ۙ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ</div>
+    <div class="translit">Surah al-Ikhlas (112)</div>
+    <div class="arabic" style="margin-top:1rem">قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۙ مِنْ شَرِّ مَا خَلَقَ ۙ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۙ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۙ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ</div>
+    <div class="translit">Surah al-Falaq (113)</div>
+    <div class="arabic" style="margin-top:1rem">قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۙ مَلِكِ النَّاسِ ۙ إِلَٰهِ النَّاسِ ۙ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۙ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۙ مِنَ الْجِنَّةِ وَالنَّاسِ</div>
+    <div class="translit">Surah an-Nas (114)</div>
+    <div class="source">Abu Dawud · Tirmidhi</div>
+  </div>
+
+  <!-- 6 (Muadh) placed before tasbih as a flowing dua, numbered 5 in sequence handled by tasbih section -->
+
+  <!-- Tasbih -->
+  <div class="section-head">
+    <div class="k">Step 5</div>
+    <h2>Tasbih — tap to count</h2>
+  </div>
+  <div class="tasbih personal-none">
+    <div class="bead" data-target="33">
+      <div class="ring">
+        <svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="var(--card-edge)" stroke-width="4"/><circle class="prog" cx="29" cy="29" r="25" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+        <span class="count">0</span>
+      </div>
+      <div class="ar">سُبْحَانَ اللَّهِ<span class="tr">SubhanAllah</span></div>
+    </div>
+    <div class="bead" data-target="33">
+      <div class="ring">
+        <svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="var(--card-edge)" stroke-width="4"/><circle class="prog" cx="29" cy="29" r="25" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+        <span class="count">0</span>
+      </div>
+      <div class="ar">الْحَمْدُ لِلَّهِ<span class="tr">Alhamdulillah</span></div>
+    </div>
+    <div class="bead" data-target="33">
+      <div class="ring">
+        <svg width="58" height="58"><circle cx="29" cy="29" r="25" fill="none" stroke="var(--card-edge)" stroke-width="4"/><circle class="prog" cx="29" cy="29" r="25" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+        <span class="count">0</span>
+      </div>
+      <div class="ar">اللَّهُ أَكْبَرُ<span class="tr">Allahu Akbar</span></div>
+    </div>
+  </div>
+  <button class="reset" id="reset">reset counters</button>
+  <p class="footnote" style="margin-top:1rem">Then complete the hundred, once: <br><em>La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa ʿala kulli shayʾin qadir.</em> &nbsp;(Sahih Muslim)</p>
+
+  <!-- 6 -->
+  <div class="card" style="margin-top:1.6rem">
+    <div class="meta"><span class="num">6</span><span class="label">The dua the Prophet ﷺ told Muʿadh never to leave</span></div>
+    <div class="arabic">اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ</div>
+    <div class="translit">Allahumma aʿinni ʿala dhikrika wa shukrika wa husni ʿibadatik.</div>
+    <div class="meaning">O Allah, help me to remember You, to thank You, and to worship You well.</div>
+    <div class="source">Abu Dawud · An-Nasa'i</div>
+  </div>
+
+  <!-- Personal section -->
+  <div class="section-head">
+    <div class="k">For the heavy heart</div>
+    <h2>Your own additions</h2>
+  </div>
+  <div class="personal">
+    <div class="card">
+      <div class="meta"><span class="label">For your heart back</span></div>
+      <div class="arabic">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ</div>
+      <div class="translit">Ya Muqallibal-qulub, thabbit qalbi ʿala dinik.</div>
+      <div class="meaning">O Turner of hearts, keep my heart firm upon Your faith.</div>
+      <div class="source">Tirmidhi</div>
+    </div>
+    <div class="card">
+      <div class="meta"><span class="label">For the weight to lift</span></div>
+      <div class="arabic">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ</div>
+      <div class="translit">Allahumma inni aʿudhu bika minal-hammi wal-hazan.</div>
+      <div class="meaning">O Allah, I seek refuge in You from anxiety and grief.</div>
+      <div class="source">Sahih Bukhari</div>
+    </div>
+    <div class="card">
+      <div class="meta"><span class="label">For the spouse — then let go</span></div>
+      <div class="meaning">Ask plainly for a righteous spouse, then add: <em>“If she is good for me, bring her near; if not, turn my heart from it and content me with what You choose.”</em> You ask — then you hand Him the outcome.</div>
+    </div>
+    <div class="card">
+      <div class="meta"><span class="label">For trust, said even unfelt</span></div>
+      <div class="arabic">حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ ۖ عَلَيْهِ تَوَكَّلْتُ</div>
+      <div class="translit">Hasbiyallahu la ilaha illa Huwa, ʿalayhi tawakkalt.</div>
+      <div class="meaning">Allah is enough for me; there is no god but Him; upon Him I rely.</div>
+    </div>
+  </div>
+
+  <p class="closing">The feeling returns <em>through</em> the showing-up,<br>not before it. <span class="star">۞</span></p>
+
+  <p class="footnote">I've matched each dhikr to its source as carefully as I can — but please confirm the wording and gradings with a trusted local imam before relying on the details. May Allah keep your heart firm.</p>
+</div>
+
+<script>
+  // Theme toggle (in-memory only)
+  const toggle = document.getElementById('toggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    toggle.textContent = document.body.classList.contains('light') ? '☀' : '☾';
+  });
+
+  // Tasbih counters
+  const C = 2 * Math.PI * 25; // circumference ~157
+  document.querySelectorAll('.bead').forEach(bead => {
+    const target = +bead.dataset.target;
+    const countEl = bead.querySelector('.count');
+    const prog = bead.querySelector('.prog');
+    let n = 0;
+    bead.addEventListener('click', () => {
+      if (n < target) n++;
+      countEl.textContent = n;
+      prog.style.strokeDashoffset = C * (1 - n / target);
+      if (n >= target) bead.classList.add('done');
+      if (navigator.vibrate) navigator.vibrate(8);
+    });
+  });
+  document.getElementById('reset').addEventListener('click', () => {
+    document.querySelectorAll('.bead').forEach(b => {
+      b.classList.remove('done');
+      b.querySelector('.count').textContent = '0';
+      b.querySelector('.prog').style.strokeDashoffset = C;
+    });
+  });
+</script>
+</body>
+</html>
